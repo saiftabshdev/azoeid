@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طعامي — منصة إدارة وطلب الطعام من المطاعم</title>
+<meta name="description" content="منصة تتيح للمطاعم إدارة قوائم طعامها، وللزبائن تصفح المطاعم وطلب الطعام مباشرة.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     شريط التنقل (مشترك بين جميع الصفحات)
+============================================================ -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+      <span class="navbar-brand-mark"><i class="bi bi-egg-fried"></i></span>
+      طعامي
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="فتح القائمة">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 py-3 py-lg-0">
+        <li class="nav-item"><a class="nav-link" data-nav="home" href="#home">الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" data-nav="restaurants" href="#restaurants">تصفّح المطاعم</a></li>
+        <li class="nav-item"><a class="nav-link" data-nav="dashboard" href="#dashboard">لوحة تحكم المطعم</a></li>
+        <li class="nav-item ms-lg-2" id="navAuthArea"></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     الصفحة الرئيسية
+============================================================ -->
+<div id="view-home" class="view d-none">
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <p class="eyebrow mb-3">منصة إدارة وطلب الطعام</p>
+          <h1 class="display-5 mb-4">من قائمة الطعام إلى باب البيت، بضغطة واحدة</h1>
+          <p class="lead mb-4">
+            طعامي تجمع المطاعم والزبائن في مكان واحد: المطاعم تُنشئ قائمة طعامها وتُحدّث أسعارها بسهولة،
+            والزبائن يتصفّحون المطاعم المشتركة ويرسلون طلباتهم مباشرة دون تعقيد.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#restaurants" class="btn btn-saffron btn-lg">
+              <i class="bi bi-search me-1"></i> تصفّح المطاعم الآن
+            </a>
+            <a href="#auth" class="btn btn-outline-paper btn-lg">
+              <i class="bi bi-rocket-takeoff me-1"></i> اشترك كمطعم
+            </a>
+          </div>
+          <div class="d-flex flex-wrap gap-4 mt-5 text-dim">
+            <div><i class="bi bi-shop" style="color:var(--saffron-2)"></i> <span id="homeStatRestos">0</span> مطعم مشترك</div>
+            <div><i class="bi bi-journal-text" style="color:var(--saffron-2)"></i> <span id="homeStatItems">0</span> صنف طعام</div>
+            <div><i class="bi bi-bag-check" style="color:var(--saffron-2)"></i> <span id="homeStatOrders">0</span> طلب تم إرساله</div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="ticket mx-auto" style="max-width:400px;">
+            <span class="ticket-stamp">طلب مؤكد</span>
+            <div class="text-center mb-3 pt-2">
+              <div class="eyebrow" style="letter-spacing:.2em;">بيت المشاوي</div>
+              <div class="text-dim small">فيش طلب رقم #A2481</div>
+            </div>
+            <div class="ticket-row"><span>مشاوي مشكل × 1</span><span>42 ₪</span></div>
+            <div class="ticket-row"><span>حمص بالطحينة × 2</span><span>18 ₪</span></div>
+            <div class="ticket-row"><span>شاورما لحم × 1</span><span>18 ₪</span></div>
+            <div class="ticket-row"><span>رسوم توصيل</span><span>5 ₪</span></div>
+            <div class="ticket-total"><span>الإجمالي</span><span>83 ₪</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="py-5 py-lg-6">
+    <div class="container py-4">
+      <div class="row mb-5">
+        <div class="col-lg-7">
+          <p class="eyebrow mb-2">آلية العمل</p>
+          <h2 class="h1 mb-0">ثلاث خطوات فقط ليصل المطعم إلى زبائنه</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="step">
+            <div class="step-num">١</div>
+            <div>
+              <h3 class="h5 mb-2">إنشاء حساب المطعم</h3>
+              <p class="text-dim mb-0">يسجّل المطعم بياناته الأساسية ويشترك في المنصة خلال دقائق.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step">
+            <div class="step-num">٢</div>
+            <div>
+              <h3 class="h5 mb-2">بناء قائمة الطعام</h3>
+              <p class="text-dim mb-0">إضافة الأصناف وتحديد الأسعار وتحديثها من لوحة تحكم مخصّصة.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step">
+            <div class="step-num">٣</div>
+            <div>
+              <h3 class="h5 mb-2">استقبال الطلبات</h3>
+              <p class="text-dim mb-0">يتصفّح الزبائن المنيو ويرسلون طلباتهم مباشرة إلى المطعم.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 py-lg-6" style="background:var(--ink-2); border-top:1px solid var(--ink-3); border-bottom:1px solid var(--ink-3);">
+    <div class="container py-4">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="surface p-4 p-lg-5 h-100">
+            <i class="bi bi-shop display-6" style="color:var(--saffron-2)"></i>
+            <h3 class="h4 mt-3 mb-3">للمطاعم</h3>
+            <ul class="list-unstyled text-dim d-flex flex-column gap-2 mb-4">
+              <li><i class="bi bi-check2 me-1" style="color:var(--zaatar)"></i> إنشاء حساب مطعم في دقائق</li>
+              <li><i class="bi bi-check2 me-1" style="color:var(--zaatar)"></i> إدارة كاملة للمنيو والأسعار</li>
+              <li><i class="bi bi-check2 me-1" style="color:var(--zaatar)"></i> متابعة الطلبات الواردة أولًا بأول</li>
+            </ul>
+            <a href="#auth" class="btn btn-saffron">ابدأ الاشتراك</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="surface p-4 p-lg-5 h-100">
+            <i class="bi bi-emoji-smile display-6" style="color:var(--saffron-2)"></i>
+            <h3 class="h4 mt-3 mb-3">للزبائن</h3>
+            <ul class="list-unstyled text-dim d-flex flex-column gap-2 mb-4">
+              <li><i class="bi bi-check2 me-1" style="color:var(--zaatar)"></i> تصفّح جميع المطاعم المشتركة بسهولة</li>
+              <li><i class="bi bi-check2 me-1" style="color:var(--zaatar)"></i> استعراض المنيو والأسعار الحالية</li>
+              <li><i class="bi bi-check2 me-1" style="color:var(--zaatar)"></i> إرسال الطلب مباشرة دون تسجيل معقّد</li>
+            </ul>
+            <a href="#restaurants" class="btn btn-outline-paper">تصفّح المطاعم</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 py-lg-6">
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+        <div>
+          <p class="eyebrow mb-2">مطاعم مشتركة</p>
+          <h2 class="h1 mb-0">أحدث المطاعم على المنصة</h2>
+        </div>
+        <a href="#restaurants" class="fw-bold">عرض الكل <i class="bi bi-arrow-left"></i></a>
+      </div>
+      <div class="row g-4" id="homeFeaturedRestos"></div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container py-4">
+      <div class="surface p-5 text-center" style="background:linear-gradient(155deg, var(--ink-2), #2a2416);">
+        <h2 class="h1 mb-3">لديك مطعم؟ انضم إلى طعامي اليوم</h2>
+        <p class="text-dim mb-4 col-lg-7 mx-auto">اشتراك مجاني، وإدارة كاملة لمنيو مطعمك من مكان واحد، ووصول مباشر لعملاء جدد.</p>
+        <a href="#auth" class="btn btn-saffron btn-lg">إنشاء حساب مطعم</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     صفحة تصفّح المطاعم
+============================================================ -->
+<div id="view-restaurants" class="view d-none">
+  <header class="py-5" style="padding-top:3.5rem!important;">
+    <div class="container">
+      <p class="eyebrow mb-2">المطاعم المشتركة</p>
+      <h1 class="h1 mb-3">اختر مطعمك المفضّل</h1>
+      <p class="text-dim col-lg-7 mb-4">تصفّح جميع المطاعم المشتركة في طعامي، واطّلع على قوائم الطعام والأسعار قبل إرسال طلبك.</p>
+
+      <div class="row g-3 align-items-end surface p-3 p-lg-4">
+        <div class="col-md-6">
+          <label class="form-label" for="listSearchInput">ابحث باسم المطعم</label>
+          <div class="input-group">
+            <span class="input-group-text bg-transparent" style="border-color:var(--ink-3)!important;"><i class="bi bi-search"></i></span>
+            <input type="text" id="listSearchInput" class="form-control" placeholder="مثال: بيتزا، مشاوي...">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="listCategoryFilter">تصفية حسب التصنيف</label>
+          <select id="listCategoryFilter" class="form-select">
+            <option value="">كل التصنيفات</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-outline-paper w-100" id="listResetFilters"><i class="bi bi-arrow-counterclockwise"></i> إعادة ضبط</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="pb-5">
+    <div class="container">
+      <p class="text-dim mb-3" id="listResultsCount"></p>
+      <div class="row g-4" id="listRestoGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     صفحة تسجيل / اشتراك المطاعم
+============================================================ -->
+<div id="view-auth" class="view d-none">
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="eyebrow mb-2">بوابة المطاعم</p>
+        <h1 class="h1">سجّل مطعمك أو سجّل الدخول</h1>
+        <p class="text-dim">أنشئ حسابًا لمطعمك لإدارة قائمة الطعام، أو سجّل الدخول إن كان لديك حساب مسبقًا.</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="surface p-4 p-lg-5">
+          <ul class="nav nav-pills nav-fill mb-4 gap-2" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-register" type="button" role="tab">
+                <i class="bi bi-plus-circle me-1"></i> اشتراك مطعم جديد
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-login" type="button" role="tab">
+                <i class="bi bi-box-arrow-in-left me-1"></i> تسجيل الدخول
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tab-register" role="tabpanel">
+              <form id="registerForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label" for="regName">اسم المطعم</label>
+                    <input type="text" class="form-control" id="regName" required placeholder="مثال: مطعم الأصالة">
+                    <div class="invalid-feedback">الرجاء إدخال اسم المطعم.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="regEmail">البريد الإلكتروني</label>
+                    <input type="email" class="form-control" id="regEmail" required placeholder="restaurant@example.com">
+                    <div class="invalid-feedback">الرجاء إدخال بريد إلكتروني صحيح.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="regPhone">رقم الهاتف</label>
+                    <input type="tel" class="form-control" id="regPhone" required placeholder="05XXXXXXXX">
+                    <div class="invalid-feedback">الرجاء إدخال رقم الهاتف.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="regCategory">تصنيف المطعم</label>
+                    <select class="form-select" id="regCategory" required>
+                      <option value="">اختر تصنيفًا</option>
+                      <option>مشاوي</option>
+                      <option>بيتزا</option>
+                      <option>حلويات</option>
+                      <option>مأكولات بحرية</option>
+                      <option>وجبات سريعة</option>
+                      <option>مشروبات</option>
+                      <option>شرقي</option>
+                      <option>عام</option>
+                    </select>
+                    <div class="invalid-feedback">الرجاء اختيار تصنيف.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="regPassword">كلمة المرور</label>
+                    <input type="password" class="form-control" id="regPassword" required minlength="6" placeholder="6 أحرف على الأقل">
+                    <div class="invalid-feedback">كلمة المرور يجب ألّا تقل عن 6 أحرف.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="regDescription">وصف مختصر عن المطعم</label>
+                    <textarea class="form-control" id="regDescription" rows="3" placeholder="اكتب وصفًا يظهر للزبائن..."></textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-saffron w-100 mt-4">
+                  <i class="bi bi-check2-circle me-1"></i> إنشاء الحساب والاشتراك
+                </button>
+              </form>
+            </div>
+
+            <div class="tab-pane fade" id="tab-login" role="tabpanel">
+              <form id="loginForm" novalidate>
+                <div class="mb-3">
+                  <label class="form-label" for="loginEmail">البريد الإلكتروني</label>
+                  <input type="email" class="form-control" id="loginEmail" required placeholder="restaurant@example.com">
+                  <div class="invalid-feedback">الرجاء إدخال بريد إلكتروني صحيح.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="loginPassword">كلمة المرور</label>
+                  <input type="password" class="form-control" id="loginPassword" required placeholder="••••••••">
+                  <div class="invalid-feedback">الرجاء إدخال كلمة المرور.</div>
+                </div>
+                <button type="submit" class="btn btn-saffron w-100 mt-2">
+                  <i class="bi bi-box-arrow-in-left me-1"></i> تسجيل الدخول
+                </button>
+                <div class="divider-dash my-4"></div>
+                <p class="text-dim small mb-1"><i class="bi bi-info-circle me-1"></i> لتجربة لوحة التحكم مباشرة يمكنك استخدام أحد الحسابات التجريبية:</p>
+                <p class="text-dim small mb-0">info@baitmashawi.demo — كلمة المرور: 123456</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     لوحة تحكم المطعم
+============================================================ -->
+<div id="view-dashboard" class="view d-none">
+  <div id="dashboardApp" class="d-none">
+    <header class="py-4" style="border-bottom:1px solid var(--ink-3); background:var(--ink-2);">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="navbar-brand-mark" style="width:52px;height:52px;font-size:1.4rem;" id="dashRestoIcon"><i class="bi bi-shop"></i></span>
+          <div>
+            <h1 class="h4 mb-0" id="dashRestoName">—</h1>
+            <p class="text-dim mb-0 small" id="dashRestoCategory">—</p>
+          </div>
+        </div>
+        <div class="d-flex gap-4 text-center">
+          <div>
+            <div class="h4 mb-0" id="dashStatTotalItems">0</div>
+            <div class="text-dim small">أصناف المنيو</div>
+          </div>
+          <div>
+            <div class="h4 mb-0" id="dashStatAvailItems">0</div>
+            <div class="text-dim small">متاح حاليًا</div>
+          </div>
+          <div>
+            <div class="h4 mb-0" id="dashStatPendingOrders">0</div>
+            <div class="text-dim small">طلبات قيد الانتظار</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="py-4">
+      <div class="container">
+        <ul class="nav nav-pills gap-2 mb-4" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-menu" type="button" role="tab">
+              <i class="bi bi-journal-text me-1"></i> إدارة المنيو
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-orders" type="button" role="tab">
+              <i class="bi bi-bag-check me-1"></i> الطلبات الواردة
+              <span class="cart-count d-none" id="dashOrdersBadge"></span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="tab-menu" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+              <h2 class="h5 mb-0">أصناف قائمة الطعام</h2>
+              <button class="btn btn-saffron" data-bs-toggle="modal" data-bs-target="#itemModal" id="dashAddItemBtn">
+                <i class="bi bi-plus-lg me-1"></i> إضافة صنف جديد
+              </button>
+            </div>
+            <div id="dashMenuList" class="d-flex flex-column gap-3"></div>
+          </div>
+
+          <div class="tab-pane fade" id="tab-orders" role="tabpanel">
+            <h2 class="h5 mb-3">الطلبات الواردة من الزبائن</h2>
+            <div id="dashOrdersList" class="d-flex flex-column gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="dashNotLoggedIn" class="container py-5 d-none text-center">
+    <div class="empty-state">
+      <i class="bi bi-lock fs-1 d-block mb-3"></i>
+      <p class="mb-3">يجب تسجيل الدخول أولًا للوصول إلى لوحة تحكم المطعم.</p>
+      <a href="#auth" class="btn btn-saffron">تسجيل الدخول / الاشتراك</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     صفحة المنيو والطلب (الزبائن)
+============================================================ -->
+<div id="view-order" class="view d-none">
+  <div id="ordNotFound" class="container py-5 d-none text-center">
+    <div class="empty-state">
+      <i class="bi bi-exclamation-circle fs-1 d-block mb-3"></i>
+      <p class="mb-3">لم يتم العثور على هذا المطعم. ربما تم حذفه أو أن الرابط غير صحيح.</p>
+      <a href="#restaurants" class="btn btn-saffron">تصفّح المطاعم المتاحة</a>
+    </div>
+  </div>
+
+  <div id="ordApp" class="d-none">
+    <header class="py-4" style="border-bottom:1px solid var(--ink-3); background:var(--ink-2);">
+      <div class="container d-flex flex-wrap align-items-center gap-3">
+        <span class="navbar-brand-mark" style="width:64px;height:64px;font-size:1.7rem;" id="ordRestoIcon"><i class="bi bi-shop"></i></span>
+        <div class="flex-grow-1">
+          <h1 class="h4 mb-1" id="ordRestoName">—</h1>
+          <p class="text-dim mb-0 small" id="ordRestoDescription">—</p>
+        </div>
+        <span class="badge-soft badge rounded-pill fs-6" id="ordRestoCategory">—</span>
+      </div>
+    </header>
+
+    <section class="py-4 pb-5">
+      <div class="container">
+        <div class="mb-4" style="max-width:340px;">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent" style="border-color:var(--ink-3)!important;"><i class="bi bi-search"></i></span>
+            <input type="text" id="ordMenuSearch" class="form-control" placeholder="ابحث في المنيو...">
+          </div>
+        </div>
+
+        <div id="ordMenuByCategory"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- زر السلة العائم (خاص بصفحة الطلب فقط) -->
+<button class="btn btn-saffron cart-fab d-none" id="cartFabBtn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+  <i class="bi bi-bag-check-fill"></i> سلة الطلب <span class="cart-count" data-cart-count>0</span>
+</button>
+
+<!-- لوحة السلة -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" style="background:var(--ink-2); color:var(--paper); width:min(420px,92vw);">
+  <div class="offcanvas-header" style="border-bottom:1px solid var(--ink-3);">
+    <h2 class="offcanvas-title h5"><i class="bi bi-bag-check me-1"></i> سلة طلبك</h2>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="إغلاق"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="cartItems" class="d-flex flex-column gap-3 flex-grow-1"></div>
+
+    <div id="cartCheckout" class="d-none">
+      <div class="divider-dash my-3"></div>
+      <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+        <span>الإجمالي</span>
+        <span id="cartTotal">0 ₪</span>
+      </div>
+
+      <form id="checkoutForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="custName">الاسم الكامل</label>
+          <input type="text" class="form-control" id="custName" required placeholder="اسمك">
+          <div class="invalid-feedback">الرجاء إدخال اسمك.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="custPhone">رقم الهاتف</label>
+          <input type="tel" class="form-control" id="custPhone" required placeholder="05XXXXXXXX">
+          <div class="invalid-feedback">الرجاء إدخال رقم هاتف صحيح.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="custAddress">عنوان التوصيل</label>
+          <input type="text" class="form-control" id="custAddress" required placeholder="الحي، الشارع، رقم المبنى">
+          <div class="invalid-feedback">الرجاء إدخال عنوان التوصيل.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="custNote">ملاحظات (اختياري)</label>
+          <textarea class="form-control" id="custNote" rows="2" placeholder="مثال: بدون بصل..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-saffron w-100">
+          <i class="bi bi-send-check me-1"></i> إرسال الطلب إلى المطعم
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة نجاح الطلب -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:var(--ink-2); border:1px solid var(--ink-3);">
+      <div class="modal-body p-4">
+        <div class="ticket">
+          <span class="ticket-stamp">تم الإرسال</span>
+          <div class="text-center mb-3 pt-2">
+            <i class="bi bi-check2-circle fs-1" style="color:var(--zaatar)"></i>
+            <h3 class="h5 mt-2 mb-0">تم إرسال طلبك بنجاح!</h3>
+            <p class="text-dim small mb-0">سيتواصل معك المطعم قريبًا لتأكيد الطلب.</p>
+          </div>
+          <div id="successItems"></div>
+          <div class="ticket-total"><span>الإجمالي</span><span id="successTotal">0 ₪</span></div>
+        </div>
+        <button type="button" class="btn btn-saffron w-100 mt-4" data-bs-dismiss="modal">تم</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة إضافة/تعديل صنف (لوحة تحكم المطعم) -->
+<div class="modal fade" id="itemModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:var(--ink-2); border:1px solid var(--ink-3);">
+      <form id="itemForm" novalidate>
+        <div class="modal-header" style="border-color:var(--ink-3);">
+          <h5 class="modal-title" id="itemModalTitle">إضافة صنف جديد</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="itemId">
+          <div class="mb-3">
+            <label class="form-label" for="itemName">اسم الصنف</label>
+            <input type="text" class="form-control" id="itemName" required placeholder="مثال: مشاوي مشكل">
+            <div class="invalid-feedback">الرجاء إدخال اسم الصنف.</div>
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <label class="form-label" for="itemPrice">السعر (₪)</label>
+              <input type="number" class="form-control" id="itemPrice" min="0" step="0.5" required placeholder="0.00">
+              <div class="invalid-feedback">الرجاء إدخال سعر صحيح.</div>
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="itemCategory">تصنيف الصنف</label>
+              <input type="text" class="form-control" id="itemCategory" placeholder="مثال: أطباق رئيسية">
+            </div>
+          </div>
+          <div class="mb-1 mt-3">
+            <label class="form-label" for="itemDescription">وصف الصنف</label>
+            <textarea class="form-control" id="itemDescription" rows="2" placeholder="مكوّنات أو تفاصيل الصنف..."></textarea>
+          </div>
+          <div class="form-check form-switch mt-3">
+            <input class="form-check-input" type="checkbox" id="itemAvailable" checked>
+            <label class="form-check-label" for="itemAvailable">الصنف متاح حاليًا للطلب</label>
+          </div>
+        </div>
+        <div class="modal-footer" style="border-color:var(--ink-3);">
+          <button type="button" class="btn btn-outline-paper" data-bs-dismiss="modal">إلغاء</button>
+          <button type="submit" class="btn btn-saffron">حفظ الصنف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تأكيد حذف صنف -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:var(--ink-2); border:1px solid var(--ink-3);">
+      <div class="modal-body text-center py-4">
+        <i class="bi bi-exclamation-triangle fs-1 mb-3 d-block" style="color:var(--sumac)"></i>
+        <p class="mb-4">هل أنت متأكد من حذف هذا الصنف من المنيو؟ لا يمكن التراجع عن هذا الإجراء.</p>
+        <div class="d-flex justify-content-center gap-2">
+          <button type="button" class="btn btn-outline-paper" data-bs-dismiss="modal">إلغاء</button>
+          <button type="button" class="btn btn-sumac" id="confirmDeleteBtn">حذف نهائيًا</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container d-flex flex-wrap justify-content-between gap-3">
+    <div>© <span class="year">2026</span> طعامي — منصة إدارة وطلب الطعام.</div>
+    <div class="d-flex gap-3">
+      <a href="#restaurants" class="text-dim">تصفّح المطاعم</a>
+      <a href="#auth" class="text-dim">للمطاعم</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
